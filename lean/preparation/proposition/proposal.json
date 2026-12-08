@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every minimal two-sided subshift $Y$ over a finite alphabet admit a same-alphabet bipermutative sliding block code of length $\\ell\\ge 2$ whose full inverse image is minimal?",
+      "id": "minimal",
+      "lean_fragment": "KangJager.Minimal Y.mapsTo → KangJager.HasMinimalLift Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every strictly ergodic $Y$ admit such a code whose full inverse image is strictly ergodic?",
+      "id": "strict-ergodic",
+      "lean_fragment": "KangJager.StrictlyErgodic Y.mapsTo → KangJager.HasStrictlyErgodicLift Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parenthetical Toeplitz variant of Question 1.10 asks each of these two questions with $Y$ additionally assumed to be a Toeplitz subshift.",
+      "id": "minimal-toeplitz",
+      "lean_fragment": "KangJager.Toeplitz Y → KangJager.Minimal Y.mapsTo → KangJager.HasMinimalLift Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parenthetical Toeplitz variant of Question 1.10 asks each of these two questions with $Y$ additionally assumed to be a Toeplitz subshift. The code and length may depend on the base and on the branch.",
+      "id": "strict-ergodic-toeplitz",
+      "lean_fragment": "KangJager.Toeplitz Y → KangJager.StrictlyErgodic Y.mapsTo → KangJager.HasStrictlyErgodicLift Y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\ell\\ge 2$, the paper's $\\mathcal F(\\kappa,\\ell)$ is the set of all local rules $h:A^\\ell\\to A$. Bipermutativity means that $a\\mapsto h(ua)$ and $a\\mapsto h(au)$ are both permutations of $A$ for every $u\\in A^{\\ell-1}$.",
+      "id": "alphabet-and-endpoints",
+      "lean_fragment": "(∀ u : Fin (k + 1) → A, Function.Bijective (fun a => h (Fin.snoc u a))) ∧\n  (∀ u : Fin (k + 1) → A, Function.Bijective (fun a => h (Fin.cons a u)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lift is the entire set $\\{x\\in A^{\\mathbb Z}:\\eta_h(x)\\in Y\\}$, with the restricted shift.",
+      "id": "whole-inverse-image",
+      "lean_fragment": "KangJager.code h ⁻¹' Y.carrier",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The code and length may depend on the base and on the branch.",
+      "id": "four-assertions",
+      "lean_fragment": "KangJager.MinimalBranch ∧ KangJager.StrictlyErgodicBranch ∧\n    KangJager.MinimalToeplitzBranch ∧ KangJager.StrictlyErgodicToeplitzBranch",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f9f82f94880e75740402bcfc9e28a7876c51572",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states both property pairings and their Toeplitz variants explicitly.",
+      "credit": "Kang and Jäger pose the question in arXiv:2609.01140v1. The later TrureTuring formal refutations at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f use a factorial binary base and a balanced regular Toeplitz strictly ergodic binary base, respectively.",
+      "motivation": "Tailoring a same-alphabet local rule to the base could preserve dynamical properties across the whole finite extension.",
+      "statement": "Does every minimal two-sided subshift $Y$ over a finite alphabet admit a same-alphabet bipermutative sliding block code of length $\\ell\\ge 2$ whose full inverse image is minimal? Does every strictly ergodic $Y$ admit such a code whose full inverse image is strictly ergodic?\n\nThe parenthetical Toeplitz variant of Question 1.10 asks each of these two questions with $Y$ additionally assumed to be a Toeplitz subshift. The code and length may depend on the base and on the branch.",
+      "title": "Permutative lifts of minimal and strictly ergodic subshifts (Kang–Jäger, Question 1.10)"
+    },
+    "zh": {
+      "contribution": "Lean 目标分别表达极小与严格遍历两种配对，以及各自的 Toeplitz 限制版本。",
+      "credit": "原题由 Zeyu Kang 与 Tobias Jäger 在 arXiv:2609.01140v1 提出。TrureTuring 固定版本分别给出阶乘词二元反例和正则 Toeplitz 严格遍历二元反例。",
+      "motivation": "原题考察能否因底系统而选取同字母表编码，使整个有限扩张保留动力学性质。",
+      "statement": "给定有限字母表上的任意极小两侧子移位 $Y$，是否存在同字母表上长度 $\\ell\\ge 2$ 的双置换滑动块编码，使其全逆像仍然极小？若 $Y$ 严格遍历，是否总能选取这样的编码，使其全逆像也严格遍历？\n\n第 1.10 题的 Toeplitz 括注给出了上述两问的受限版本，其中额外假设基底 $Y$ 为 Toeplitz 子移位。编码和长度可随基底及所问分支而变。",
+      "title": "极小与严格遍历子移位的双置换提升（Kang–Jäger 第 1.10 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-033314-C9EE-KangJager110PermutativeLifts",
+  "review_scope": {
+    "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+    "correspondence": {
+      "conclusion": "For each base in each reading, some allowed rule has a full inverse image with the corresponding property.",
+      "correspondence": "Alphabet relabeling preserves the shift, the two endpoint bijections, the full preimage, dense orbits and invariant Borel probability measures. Reindexing length as k+2 covers every permitted length.",
+      "definitions": "Sections 1.2, 2.2 and 3 specify the same-alphabet sliding block rule and both endpoint permutations. Sections 2.3 and 6.1 give the dynamical properties and Toeplitz generator.",
+      "hypotheses": "Y is a two-sided subshift on a finite discrete A. The branch hypothesis includes nonemptiness through minimality. Toeplitzness applies to Y in both restricted readings.",
+      "reviewer": "site-review-evmd2zMTxGRma1PjjtyaClYGAewcaZMceuVObnW-GYM",
+      "scope": "The two slash positions pair minimal with minimal and strictly ergodic with strictly ergodic. The parenthetical Toeplitz condition yields both restricted readings. These are four assertions of the same numbered question. The paper explicitly leaves Question 1.10 open in v1. Its Section 1.1 fixed-code preservation questions have different quantifiers.",
+      "source_statement": "Question 1.10 in Section 1.2 of arXiv:2609.01140v1 asks for a permutative code of length at least two with the corresponding property on the entire lift."
+    },
+    "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+    "domains": "A is a finite discrete alphabet, up to relabeling as Fin κ. The two-sided full shift has index set ℤ and the product topology. Y is a closed shift-invariant subset. Each rule is a function (Fin (k + 2) → A) → A on this same alphabet.",
+    "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+    "preparer": "site-publication-3f9f82f94880e75740402bcfc9e28a7876c51572",
+    "reviewer": "site-review-evmd2zMTxGRma1PjjtyaClYGAewcaZMceuVObnW-GYM",
+    "source_sha256": "3b3cfa8be08f8a873125fcb1d5ef685c3ba0dd09e1a3949490346ab35c8084e6",
+    "target_digest": "40706d7d08537dd45b1e74009a0c61d57b9927274b6cb6164328ecb9d16d1459"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zeyu Kang",
+      "Tobias Jäger"
+    ],
+    "locator": "§1.2, Question 1.10. Sections 1.2 and 2.2 define the local rule and its two-sided sliding block code. Section 3, equations (3.1)–(3.2), defines the endpoint permutations. Sections 2.3 and 6.1 define strict ergodicity and Toeplitz subshifts.",
+    "path": "README.md",
+    "prior_credit": "Kang and Jäger posed Question 1.10 in arXiv:2609.01140v1. The two cited TrureTuring results give the general minimal refutation and the stronger regular Toeplitz, strictly ergodic obstruction. The stronger obstruction refutes every branch, since a strictly ergodic lift would have to be minimal.",
+    "revision": "3f9f82f94880e75740402bcfc9e28a7876c51572",
+    "sha256": "3b3cfa8be08f8a873125fcb1d5ef685c3ba0dd09e1a3949490346ab35c8084e6"
+  },
+  "source_digest": "3b3cfa8be08f8a873125fcb1d5ef685c3ba0dd09e1a3949490346ab35c8084e6",
+  "sources": {
+    "README.md": {
+      "sha256": "3b3cfa8be08f8a873125fcb1d5ef685c3ba0dd09e1a3949490346ab35c8084e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Tuple.Basic\nimport Mathlib.Dynamics.SymbolicDynamics.Basic\nimport Mathlib.MeasureTheory.Measure.ProbabilityMeasure\n\n/-! Kang and Jäger, Question 1.10, arXiv:2609.01140v1. -/\n\nopen Set MeasureTheory SymbolicDynamics.FullShift\n\n/-- Both endpoint maps of a local rule of length `k + 2` are permutations. -/\ndef KangJager.Bipermutative {A : Type} {k : ℕ} (h : (Fin (k + 2) → A) → A) : Prop :=\n  (∀ u : Fin (k + 1) → A, Function.Bijective (fun a => h (Fin.snoc u a))) ∧\n  (∀ u : Fin (k + 1) → A, Function.Bijective (fun a => h (Fin.cons a u)))\n\n/-- The two-sided sliding block code induced by `h`. -/\ndef KangJager.code {A : Type} {k : ℕ} (h : (Fin (k + 2) → A) → A)\n    (x : ℤ → A) : ℤ → A :=\n  fun i => h (fun j => x (i + (j : ℕ)))\n\n/-- The whole inverse image of a subshift under the code. -/\ndef KangJager.Lift {A : Type} [TopologicalSpace A] {k : ℕ}\n    (h : (Fin (k + 2) → A) → A) (Y : Subshift A ℤ) : Set (ℤ → A) :=\n  KangJager.code h ⁻¹' Y.carrier\n\ntheorem KangJager.lift_mapsTo {A : Type} [TopologicalSpace A] {k : ℕ}\n    (h : (Fin (k + 2) → A) → A) (Y : Subshift A ℤ) (g : ℤ) :\n    MapsTo (shift g) (KangJager.Lift h Y) (KangJager.Lift h Y) := by\n  intro x hx\n  have hc : KangJager.code h (shift g x) = shift g (KangJager.code h x) := by\n    funext i\n    change h (fun j => x (g + (i + (j : ℕ)))) =\n      h (fun j => x ((g + i) + (j : ℕ)))\n    simp only [add_assoc]\n  change KangJager.code h (shift g x) ∈ Y.carrier\n  rw [hc]\n  exact Y.mapsTo g hx\n\n/-- Restrict integer translates to a shift-invariant set. -/\ndef KangJager.translate {A : Type} {X : Set (ℤ → A)}\n    (invariant : ∀ g : ℤ, MapsTo (shift g) X X) (g : ℤ) (x : X) : X :=\n  ⟨shift g x.1, invariant g x.2⟩\n\n/-- Minimality uses the subtype topology and the whole integer orbit. -/\ndef KangJager.Minimal {A : Type} [TopologicalSpace A] {X : Set (ℤ → A)}\n    (invariant : ∀ g : ℤ, MapsTo (shift g) X X) : Prop :=\n  Nonempty X ∧ ∀ x : X, DenseRange (fun g : ℤ => KangJager.translate invariant g x)\n\n/-- The discrete alphabet, countable product and subtype carry their Borel\nmeasurable structures. The measure is invariant under the one-step shift. -/\ndef KangJager.StrictlyErgodic {A : Type} [TopologicalSpace A] {X : Set (ℤ → A)}\n    (invariant : ∀ g : ℤ, MapsTo (shift g) X X) : Prop :=\n  KangJager.Minimal invariant ∧\n    (letI : MeasurableSpace A := ⊤\n     ∃! μ : Measure X, IsProbabilityMeasure μ ∧\n       MeasurePreserving (KangJager.translate invariant 1) μ μ)\n\n/-- The base is generated by an aperiodic point whose coordinates are periodic\nalong integer arithmetic progressions. -/\ndef KangJager.Toeplitz {A : Type} [TopologicalSpace A] (Y : Subshift A ℤ) : Prop :=\n  ∃ y ∈ Y.carrier,\n    (∀ i : ℤ, ∃ p : ℕ, 0 < p ∧ ∀ m : ℤ, y (i + m * (p : ℤ)) = y i) ∧\n    (∀ p : ℕ, 0 < p → shift (p : ℤ) y ≠ y) ∧\n    closure (range (fun g : ℤ => shift g y)) = Y.carrier\n\n/-- There is an allowed rule with a minimal whole inverse image. -/\ndef KangJager.HasMinimalLift {A : Type} [TopologicalSpace A] (Y : Subshift A ℤ) : Prop :=\n  ∃ (k : ℕ) (h : (Fin (k + 2) → A) → A),\n    KangJager.Bipermutative h ∧ KangJager.Minimal (KangJager.lift_mapsTo h Y)\n\n/-- There is an allowed rule with a strictly ergodic whole inverse image. -/\ndef KangJager.HasStrictlyErgodicLift {A : Type} [TopologicalSpace A] (Y : Subshift A ℤ) : Prop :=\n  ∃ (k : ℕ) (h : (Fin (k + 2) → A) → A),\n    KangJager.Bipermutative h ∧ KangJager.StrictlyErgodic (KangJager.lift_mapsTo h Y)\n\ndef KangJager.MinimalBranch : Prop :=\n  ∀ (A : Type) [Fintype A] [TopologicalSpace A] [DiscreteTopology A] (Y : Subshift A ℤ),\n    KangJager.Minimal Y.mapsTo → KangJager.HasMinimalLift Y\n\ndef KangJager.StrictlyErgodicBranch : Prop :=\n  ∀ (A : Type) [Fintype A] [TopologicalSpace A] [DiscreteTopology A] (Y : Subshift A ℤ),\n    KangJager.StrictlyErgodic Y.mapsTo → KangJager.HasStrictlyErgodicLift Y\n\ndef KangJager.MinimalToeplitzBranch : Prop :=\n  ∀ (A : Type) [Fintype A] [TopologicalSpace A] [DiscreteTopology A] (Y : Subshift A ℤ),\n    KangJager.Toeplitz Y → KangJager.Minimal Y.mapsTo → KangJager.HasMinimalLift Y\n\ndef KangJager.StrictlyErgodicToeplitzBranch : Prop :=\n  ∀ (A : Type) [Fintype A] [TopologicalSpace A] [DiscreteTopology A] (Y : Subshift A ℤ),\n    KangJager.Toeplitz Y → KangJager.StrictlyErgodic Y.mapsTo → KangJager.HasStrictlyErgodicLift Y\n\n/-- The two preservation questions, with and without the optional Toeplitz\nrestriction on the base. Each branch permits its own rule for a given base. -/\ndef wishpool_target_prop : Prop :=\n  KangJager.MinimalBranch ∧ KangJager.StrictlyErgodicBranch ∧\n    KangJager.MinimalToeplitzBranch ∧ KangJager.StrictlyErgodicToeplitzBranch\n",
+    "state": "preparing",
+    "target_digest": "40706d7d08537dd45b1e74009a0c61d57b9927274b6cb6164328ecb9d16d1459"
+  },
+  "target_id": "proposition"
+}
