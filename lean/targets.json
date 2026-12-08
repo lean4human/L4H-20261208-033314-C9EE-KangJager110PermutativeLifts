@@ -24,6 +24,30 @@
           "value": "该题考察按基底选取局部规则能否在整个有限扩张中保留极小性或严格遍历性。Toeplitz 分支进一步考察逐坐标周期结构是否足以保证这种保留。"
         }
       },
+      "review": {
+        "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+        "correspondence": {
+          "conclusion": "For each base in each reading, some allowed rule has a full inverse image with the corresponding property.",
+          "correspondence": "Alphabet relabeling preserves the shift, the two endpoint bijections, the full preimage, dense orbits and invariant Borel probability measures. Reindexing length as k+2 covers every permitted length.",
+          "definitions": "Sections 1.2, 2.2 and 3 specify the same-alphabet sliding block rule and both endpoint permutations. Sections 2.3 and 6.1 give the dynamical properties and Toeplitz generator.",
+          "hypotheses": "Y is a two-sided subshift on a finite discrete A. The branch hypothesis includes nonemptiness through minimality. Toeplitzness applies to Y in both restricted readings.",
+          "reviewer": "site-review-evmd2zMTxGRma1PjjtyaClYGAewcaZMceuVObnW-GYM",
+          "scope": "The two slash positions pair minimal with minimal and strictly ergodic with strictly ergodic. The parenthetical Toeplitz condition yields both restricted readings. These are four assertions of the same numbered question. The paper explicitly leaves Question 1.10 open in v1. Its Section 1.1 fixed-code preservation questions have different quantifiers.",
+          "source_statement": "Question 1.10 in Section 1.2 of arXiv:2609.01140v1 asks for a permutative code of length at least two with the corresponding property on the entire lift."
+        },
+        "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+        "domains": "A is a finite discrete alphabet, up to relabeling as Fin κ. The two-sided full shift has index set ℤ and the product topology. Y is a closed shift-invariant subset. Each rule is a function (Fin (k + 2) → A) → A on this same alphabet.",
+        "evidence": {
+          "audit_sha256": "8fd83bcec0b3d2277173ea15b17f05f70f012d2263c31d641e7e52bc868b9a4e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "048549a1c994be8b792b36155268613c2cd27b2b1c65e72284f9d2dd96f5e42f"
+        },
+        "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+        "preparer": "site-publication-3f9f82f94880e75740402bcfc9e28a7876c51572",
+        "reviewer": "site-review-evmd2zMTxGRma1PjjtyaClYGAewcaZMceuVObnW-GYM",
+        "source_sha256": "3b3cfa8be08f8a873125fcb1d5ef685c3ba0dd09e1a3949490346ab35c8084e6",
+        "target_digest": "40706d7d08537dd45b1e74009a0c61d57b9927274b6cb6164328ecb9d16d1459"
+      },
       "source": {
         "authors": [
           "Zeyu Kang",
@@ -35,7 +59,7 @@
         "revision": "3f9f82f94880e75740402bcfc9e28a7876c51572",
         "sha256": "3b3cfa8be08f8a873125fcb1d5ef685c3ba0dd09e1a3949490346ab35c8084e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40706d7d08537dd45b1e74009a0c61d57b9927274b6cb6164328ecb9d16d1459"
     }
   }
