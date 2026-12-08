@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-033314-C9EE-KangJager110PermutativeLifts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every minimal two-sided subshift $Y$ over a finite alphabet admit a same-alphabet bipermutative sliding block code of length $\\ell\\ge 2$ whose full inverse image is minimal? Does every strictly ergodic $Y$ admit such a code whose full inverse image is strictly ergodic?\n\nThe parenthetical Toeplitz variant of Question 1.10 asks each of these two questions with $Y$ additionally assumed to be a Toeplitz subshift. The code and length may depend on the base and on the branch.",
+          "title": "Permutative lifts of minimal and strictly ergodic subshifts (Kang–Jäger, Question 1.10)",
+          "value": "The question asks whether tailoring the local rule to the base can preserve minimality or strict ergodicity in the whole finite extension. The Toeplitz variants ask whether the additional periodic-coordinate structure suffices."
+        },
+        "zh": {
+          "statement": "给定有限字母表上的任意极小两侧子移位 $Y$，是否存在同字母表上长度 $\\ell\\ge 2$ 的双置换滑动块编码，使其全逆像仍然极小？若 $Y$ 严格遍历，是否总能选取这样的编码，使其全逆像也严格遍历？\n\n第 1.10 题的 Toeplitz 括注给出了上述两问的受限版本，其中额外假设基底 $Y$ 为 Toeplitz 子移位。编码和长度可随基底及所问分支而变。",
+          "title": "极小与严格遍历子移位的双置换提升（Kang–Jäger 第 1.10 题）",
+          "value": "该题考察按基底选取局部规则能否在整个有限扩张中保留极小性或严格遍历性。Toeplitz 分支进一步考察逐坐标周期结构是否足以保证这种保留。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zeyu Kang",
+          "Tobias Jäger"
+        ],
+        "locator": "§1.2, Question 1.10. Sections 1.2 and 2.2 define the local rule and its two-sided sliding block code. Section 3, equations (3.1)–(3.2), defines the endpoint permutations. Sections 2.3 and 6.1 define strict ergodicity and Toeplitz subshifts.",
+        "path": "README.md",
+        "prior_credit": "Kang and Jäger posed Question 1.10 in arXiv:2609.01140v1. The two cited TrureTuring results give the general minimal refutation and the stronger regular Toeplitz, strictly ergodic obstruction. The stronger obstruction refutes every branch, since a strictly ergodic lift would have to be minimal.",
+        "revision": "3f9f82f94880e75740402bcfc9e28a7876c51572",
+        "sha256": "3b3cfa8be08f8a873125fcb1d5ef685c3ba0dd09e1a3949490346ab35c8084e6"
+      },
+      "state": "preparing",
+      "target_digest": "40706d7d08537dd45b1e74009a0c61d57b9927274b6cb6164328ecb9d16d1459"
+    }
+  }
 }
