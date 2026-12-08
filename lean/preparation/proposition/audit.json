@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+      "clause": "minimal",
+      "conclusion": "Every integer orbit is dense in the nonempty full preimage under the chosen rule.",
+      "definitions": "Minimality means nonemptiness and density of every full integer orbit in the subtype topology.",
+      "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+      "hypotheses": "Y is a two-sided subshift on a finite discrete A. The branch hypothesis includes nonemptiness through minimality.",
+      "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+      "quantifiers": "For each finite discrete A and each minimal Y there exist a length and a rule.",
+      "scope_and_credit": "Kang and Jäger pose the question in arXiv:2609.01140v1. The later TrureTuring formal refutations at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f use a factorial binary base and a balanced regular Toeplitz strictly ergodic binary base, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+      "clause": "strict-ergodic",
+      "conclusion": "The full preimage is strictly ergodic.",
+      "definitions": "Strict ergodicity adds a unique invariant Borel probability to minimality. MeasurePreserving for the unit left shift expresses invariance.",
+      "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+      "hypotheses": "Y is a two-sided subshift on a finite discrete A. The branch hypothesis includes nonemptiness through minimality.",
+      "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+      "quantifiers": "For each finite discrete A and each strictly ergodic Y there exist a length and a rule.",
+      "scope_and_credit": "Kang and Jäger pose the question in arXiv:2609.01140v1. The later TrureTuring formal refutations at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f use a factorial binary base and a balanced regular Toeplitz strictly ergodic binary base, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+      "clause": "minimal-toeplitz",
+      "conclusion": "The full preimage satisfies nonemptiness and density of every integer orbit.",
+      "definitions": "The generating point has a positive period at each coordinate, is globally aperiodic and generates Y by its full shift-orbit closure.",
+      "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+      "hypotheses": "Y is a two-sided subshift on a finite discrete A. The branch hypothesis includes nonemptiness through minimality. The Toeplitz hypothesis is imposed on Y.",
+      "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+      "quantifiers": "For each finite discrete A and each minimal Toeplitz Y there exist a length and a rule.",
+      "scope_and_credit": "Kang and Jäger pose the question in arXiv:2609.01140v1. The later TrureTuring formal refutations at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f use a factorial binary base and a balanced regular Toeplitz strictly ergodic binary base, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+      "clause": "strict-ergodic-toeplitz",
+      "conclusion": "The full preimage is strictly ergodic.",
+      "definitions": "The Toeplitz generator defines the same base that carries the unique invariant probability.",
+      "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+      "hypotheses": "Y is a two-sided subshift on a finite discrete A. The branch hypothesis includes nonemptiness through minimality. The Toeplitz hypothesis is imposed on Y.",
+      "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+      "quantifiers": "For each finite discrete A and each strictly ergodic Toeplitz Y there exist a length and a rule.",
+      "scope_and_credit": "Kang and Jäger pose the question in arXiv:2609.01140v1. The later TrureTuring formal refutations at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f use a factorial binary base and a balanced regular Toeplitz strictly ergodic binary base, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+      "clause": "alphabet-and-endpoints",
+      "conclusion": "Both endpoint maps are bijections.",
+      "definitions": "Finite alphabets are represented up to bijective relabeling. The length ℓ is k + 2. Fin.snoc and Fin.cons fix the prefix and suffix, respectively.",
+      "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+      "hypotheses": "An eligible rule acts on the same alphabet in each coordinate and at the output.",
+      "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+      "quantifiers": "The endpoint conditions each quantify over every fixed word of length ℓ−1. Each branch quantifies over all finite discrete alphabets and allows some k ∈ ℕ.",
+      "scope_and_credit": "Kang and Jäger pose the question in arXiv:2609.01140v1. The later TrureTuring formal refutations at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f use a factorial binary base and a balanced regular Toeplitz strictly ergodic binary base, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+      "clause": "whole-inverse-image",
+      "conclusion": "The density and measure assertions concern the whole lift.",
+      "definitions": "The full lift has the restricted left shift. The local code is continuous and commutes with the shift, so the full preimage is closed and invariant.",
+      "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+      "hypotheses": "Y is a closed invariant subshift with its subtype topology.",
+      "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+      "quantifiers": "At each integer i the window begins at i. For each x the sole membership condition is code h x ∈ Y.carrier.",
+      "scope_and_credit": "Kang and Jäger pose the question in arXiv:2609.01140v1. The later TrureTuring formal refutations at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f use a factorial binary base and a balanced regular Toeplitz strictly ergodic binary base, respectively.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonempty Y excludes an empty alphabet automatically. For a singleton alphabet the unique local rule lifts the unique nonempty subshift to itself, while Toeplitzness excludes periodic generators. For k = 0 the code has length two and the fixed endpoint context has length one.",
+      "clause": "four-assertions",
+      "conclusion": "Each branch asks for the corresponding property of the full inverse image.",
+      "definitions": "The four positive assertions form the recorded proposition. Branch-local witnesses allow separate choices.",
+      "dependencies": "The frozen target elaborates on Lean 4.35.0 with Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The imports supply finite tuple operations, product and subtype topology, full-shift subshifts, and probability measures.",
+      "hypotheses": "Minimality or strict ergodicity of Y, with Toeplitzness in the restricted readings.",
+      "nonvacuity": "The source allows nonempty minimal examples. A same-alphabet bipermutative rule gives a unique preimage of each base point for each prescribed prefix of length ℓ−1 by left and right recursion, as Proposition 1.1 shows. In particular the full lift of a nonempty Y is nonempty.",
+      "quantifiers": "Each branch independently quantifies over the base before choosing a rule and length.",
+      "scope_and_credit": "Kang and Jäger pose the question in arXiv:2609.01140v1. The later TrureTuring formal refutations at 2c59c13aa5f9f7bccf16b802de9a1d3fc22cc71f use a factorial binary base and a balanced regular Toeplitz strictly ergodic binary base, respectively.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "048549a1c994be8b792b36155268613c2cd27b2b1c65e72284f9d2dd96f5e42f",
+  "repository": "lean4human/L4H-20261208-033314-C9EE-KangJager110PermutativeLifts",
+  "reviewer_operation": "site-review-evmd2zMTxGRma1PjjtyaClYGAewcaZMceuVObnW-GYM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two slash positions pair minimal with minimal and strictly ergodic with strictly ergodic. The parenthetical Toeplitz condition yields both restricted readings. These are four assertions of the same numbered question. The paper explicitly leaves Question 1.10 open in v1. Its Section 1.1 fixed-code preservation questions have different quantifiers. The two frozen readings preserve the finite alphabet, all admissible lengths, both endpoint permutations, and the full inverse image. Their positive conjunction keeps each of the four assertions available for an individual verdict.",
+  "source_digest": "3b3cfa8be08f8a873125fcb1d5ef685c3ba0dd09e1a3949490346ab35c8084e6",
+  "target_id": "proposition"
+}
